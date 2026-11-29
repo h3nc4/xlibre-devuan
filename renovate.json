@@ -1,0 +1,48 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices"],
+  "reviewers": ["h3nc4"],
+  "assignAutomerge": true,
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
+  "packageRules": [
+    {
+      "description": "Auto-merge all minor, patch, pin, and digest updates",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "addLabels": ["automerge"],
+      "automerge": true
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Update XLibre version in Dockerfile",
+      "customType": "regex",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": ["ARG XLIBRE_VERSION=\"(?<currentValue>.*?)\""],
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "X11Libre/xserver",
+      "extractVersionTemplate": "^xlibre-xserver-(?<version>.*)$",
+      "versioningTemplate": "semver"
+    },
+    {
+      "description": "Update xf86-input-libinput version in Dockerfile",
+      "customType": "regex",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": ["ARG LIBINPUT_VERSION=\"(?<currentValue>.*?)\""],
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "X11Libre/xf86-input-libinput",
+      "extractVersionTemplate": "^xlibre-xf86-input-libinput-(?<version>.*)$",
+      "versioningTemplate": "semver"
+    },
+    {
+      "description": "Update xf86-video-amdgpu version in Dockerfile",
+      "customType": "regex",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": ["ARG AMDGPU_VERSION=\"(?<currentValue>.*?)\""],
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "X11Libre/xf86-video-amdgpu",
+      "extractVersionTemplate": "^xlibre-xf86-video-amdgpu-(?<version>.*)$",
+      "versioningTemplate": "semver"
+    }
+  ]
+}
