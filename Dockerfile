@@ -23,7 +23,7 @@ ARG REVISION="2"
 
 ########################################
 # Build stage
-FROM devuan/devuan:ceres@sha256:3d5540bcbefb828c19ddf0f8ec885654b8561e9dc0186e667803ebc2371274c4 AS build
+FROM docker.io/devuan/devuan:ceres@sha256:3d5540bcbefb828c19ddf0f8ec885654b8561e9dc0186e667803ebc2371274c4 AS build
 ARG XLIBRE_VERSION
 ARG LIBINPUT_VERSION
 ARG AMDGPU_VERSION
