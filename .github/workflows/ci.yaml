@@ -77,6 +77,13 @@ jobs:
           version="$(basename "${deb}" | cut -d_ -f2)"
           gh release create "${version}" "${deb}" "${deb}.asc" --repo "${GITHUB_REPOSITORY}" --target "${GITHUB_SHA}" --title "${version}" --notes ""
 
+  notify:
+    name: Ask the apt index to rebuild
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || needs.release.result == 'success') }}
+    needs: release
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
       - name: Run actions/create-github-app-token
         id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
